@@ -318,7 +318,7 @@ void TestCore::readNotABackup()
 {
     QTemporaryDir dir;
     QVERIFY(dir.isValid());
-    const QString path = dir.filePath(QStringLiteral("other.xml"));
+    const QString path = dir.path() + QStringLiteral("/other.xml");
     QFile file(path);
     QVERIFY(file.open(QIODevice::WriteOnly));
     file.write("<?xml version='1.0'?><contacts><contact name='x'/></contacts>");
@@ -441,8 +441,8 @@ void TestCore::writerRoundTrip()
 
     QTemporaryDir dir;
     QVERIFY(dir.isValid());
-    const QString smsPath = dir.filePath(QStringLiteral("sms.xml"));
-    const QString callsPath = dir.filePath(QStringLiteral("calls.xml"));
+    const QString smsPath = dir.path() + QStringLiteral("/sms.xml");
+    const QString callsPath = dir.path() + QStringLiteral("/calls.xml");
     {
         QFile file(smsPath);
         QVERIFY(file.open(QIODevice::WriteOnly));
@@ -1094,7 +1094,7 @@ void TestCore::archiveCopy()
     // Entries copied into an archive file keep all their attributes.
     QTemporaryDir dir;
     QVERIFY(dir.isValid());
-    const QString path = dir.filePath(QStringLiteral("sms.xml"));
+    const QString path = dir.path() + QStringLiteral("/sms.xml");
     Collected original;
     QVERIFY(readAll(dataFile("sms-sample.xml"), &original));
     Collected mmsOriginal;
