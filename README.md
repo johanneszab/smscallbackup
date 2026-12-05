@@ -54,10 +54,27 @@ runs with access to the contacts database, e.g. in a `devel-su -p` shell.
 
 ## Installation
 
-From [SailfishOS:Chum](https://sailfishos-chum.github.io/) (once published there):
-search for "SMS & Call Backup" in the Chum GUI app, or `devel-su pkcon install smscallbackup`.
+Download the RPM for your phone from the
+[latest release](https://github.com/johanneszab/smscallbackup/releases/latest):
 
-Built for Sailfish OS 4.5 and newer; tested on Sailfish OS 5.2 on a Sony Xperia 10 VI.
+* `….aarch64.rpm` for 64-bit Sailfish OS: Xperia 10 II and newer, Jolla C2
+* `….armv7hl.rpm` for 32-bit Sailfish OS: Xperia XA2 and Xperia 10
+
+`rpm -q --qf '%{ARCH}\n' rpm` in the Terminal app shows which one your phone needs.
+
+To install it, turn on "Allow untrusted software" in Settings → System → Untrusted
+software and tap the downloaded file (Settings → System → Transfers lists it). Or, with
+developer mode on, in the Terminal app:
+
+```sh
+devel-su pkcon install-local ~/Downloads/smscallbackup-0.2.0-1.aarch64.rpm
+```
+
+The RPMs need Sailfish OS 5.1 or newer; they are tested on Sailfish OS 5.2 on a Sony
+Xperia 10 VI. A newer release is installed the same way; it does not come by itself.
+Later the app will also be in [SailfishOS:Chum](https://sailfishos-chum.github.io/)
+(search for "SMS & Call Backup" in the Chum GUI app, or `devel-su pkcon install smscallbackup`).
+
 When the app starts for the first time, Sailfish OS asks to allow its permissions.
 
 ## Moving from Android to Sailfish OS
